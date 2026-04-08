@@ -1,10 +1,20 @@
 import { ApolloClient, InMemoryCache, HttpLink } from "@apollo/client";
+import { SetContextLink } from "@apollo/client/link/context";
 
 const httpLink = new HttpLink({
-  uri: "http://185.207.66.100:8080/graphql",
+  uri: "graphql",
+});
+
+const authLink = new SetContextLink(() => {
+  const token = localStorage.getItem("token");
+  return {
+    headers: {
+      authorization: token ? `Bearer ${token}` : "",
+    },
+  };
 });
 
 export const apolloClient = new ApolloClient({
-  link: httpLink,
+  link: authLink.concat(httpLink),
   cache: new InMemoryCache(),
 });
