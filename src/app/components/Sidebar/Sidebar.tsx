@@ -2,10 +2,10 @@ import { Tree, type TreeNode } from "@alphacore/ui-kit";
 
 import { treeData } from "../../mock/mock";
 import { TreeToolbar } from "../TreeToolbar/TreeToolbar";
-import { getAllIds } from "../../utils/treeUtils";
+import { filterTree, getAllIds } from "../../utils/treeUtils";
 
 type Props = {
-  searchQuery?: string;
+  searchQuery: string;
   expandedNodes: Set<number>;
   setExpandedNodes: React.Dispatch<React.SetStateAction<Set<number>>>;
   selectedNodeIds: number[];
@@ -13,6 +13,7 @@ type Props = {
 };
 
 export const Sidebar = ({
+  searchQuery,
   expandedNodes,
   setExpandedNodes,
   selectedNodeIds,
@@ -25,6 +26,9 @@ export const Sidebar = ({
   const handleCollapseAll = () => {
     setExpandedNodes(new Set());
   };
+
+  const filtered = filterTree(treeData, searchQuery);
+
   return (
     <>
       <TreeToolbar
@@ -35,7 +39,7 @@ export const Sidebar = ({
       <Tree
         width={450}
         height={750}
-        treeData={treeData}
+        treeData={filtered}
         expandedNodes={expandedNodes}
         setExpandedNodes={setExpandedNodes}
         onSelectNode={onSelectNode}

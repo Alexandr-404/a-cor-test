@@ -6,3 +6,24 @@ export const getAllIds = (nodes: TreeNode[]): number[] => {
     ...(node.children ? getAllIds(node.children) : []),
   ]);
 };
+
+export const filterTree = (nodes: TreeNode[], query: string): TreeNode[] => {
+  if (!query.trim()) return nodes;
+
+  const lq = query.toLowerCase();
+
+  return nodes.reduce<TreeNode[]>((acc, node) => {
+    const nameMatch = node.name.toLowerCase().includes(lq);
+    const filteredChildren = node.children
+      ? filterTree(node.children, query)
+      : [];
+
+    if (nameMatch) {
+      acc.push({ ...node, children: node.children });
+    } else if (filteredChildren.length > 0) {
+      acc.push({ ...node, children: filteredChildren });
+    }
+
+    return acc;
+  }, []);
+};
