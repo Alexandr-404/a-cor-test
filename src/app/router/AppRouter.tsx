@@ -1,7 +1,7 @@
 import { Switch, Route, Redirect } from "react-router-dom";
 
-import { MainPage } from "../pages/MainPage";
 import { LoginPage } from "../pages/LoginPage/LoginPage";
+import { MainPage } from "../pages/MainPage/MainPage";
 
 const isAuth = () => !!localStorage.getItem("token");
 

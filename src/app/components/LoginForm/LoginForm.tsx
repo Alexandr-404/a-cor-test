@@ -106,7 +106,7 @@ export const LoginForm = ({ onSuccess }: LoginFormProps) => {
                 field.onChange(e);
               }}
               passwordField
-              error={errors.password?.message}
+              error={errors.root?.message || errors.password?.message}
             />
           )}
         />
