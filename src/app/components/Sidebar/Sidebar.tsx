@@ -1,8 +1,9 @@
-import { Tree, type TreeNode } from "@alphacore/ui-kit";
+import { Stack, Tree, type TreeNode } from "@alphacore/ui-kit";
 
 import { treeData } from "../../mock/mock";
 import { TreeToolbar } from "../TreeToolbar/TreeToolbar";
 import { filterTree, getAllIds } from "../../utils/treeUtils";
+import styles from "./Sidebar.module.scss";
 
 type Props = {
   searchQuery: string;
@@ -30,7 +31,7 @@ export const Sidebar = ({
   const filtered = filterTree(treeData, searchQuery);
 
   return (
-    <>
+    <Stack className={styles.container}>
       <TreeToolbar
         onExpandAll={handleExpandAll}
         onCollapseAll={handleCollapseAll}
@@ -48,6 +49,6 @@ export const Sidebar = ({
         preExpand={false}
         clearParent
       />
-    </>
+    </Stack>
   );
 };

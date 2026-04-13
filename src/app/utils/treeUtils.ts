@@ -27,3 +27,17 @@ export const filterTree = (nodes: TreeNode[], query: string): TreeNode[] => {
     return acc;
   }, []);
 };
+
+export const findNode = (
+  nodes: TreeNode[],
+  id: number,
+): TreeNode | undefined => {
+  for (const node of nodes) {
+    if (node.id === id) return node;
+    if (node.children) {
+      const found = findNode(node.children, id);
+      if (found) return found;
+    }
+  }
+  return undefined;
+};

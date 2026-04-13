@@ -12,6 +12,7 @@ export const treeData: TreeNode[] = [
           {
             id: 3,
             name: "Линия A",
+            customData: { name: "Линия A/1", value: "L", measure: "300" },
           },
           {
             id: 4,

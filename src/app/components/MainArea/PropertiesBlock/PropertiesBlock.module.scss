@@ -1,0 +1,11 @@
+.rowHeader,
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 180px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.rowHeader {
+  font-weight: 600;
+}

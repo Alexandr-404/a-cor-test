@@ -1,0 +1,16 @@
+.table {
+  gap: 8px;
+}
+.rowHeader,
+.row {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid #eee;
+  gap: 8px;
+}
+
+.rowHeader {
+  font-weight: 600;
+  gap: 8px;
+  padding: 8px 0;
+}
