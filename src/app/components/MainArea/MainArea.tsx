@@ -2,11 +2,10 @@ import styles from "./MainArea.module.scss";
 import { DescriptionBlock } from "./DescriptionBlock/DescriptionBlock";
 import { PropertiesBlock } from "./PropertiesBlock/PropertiesBlock";
 import { RelationsBlock } from "./RelationsBlock/RelationsBlock";
-import { Stack } from "@alphacore/ui-kit";
-import type { AppTreeNode } from "./types";
+import { Stack, type TreeNode } from "@alphacore/ui-kit";
 
 type Props = {
-  selectedNode: AppTreeNode | null;
+  selectedNode: TreeNode | null;
 };
 
 export const MainArea = ({ selectedNode }: Props) => {

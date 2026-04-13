@@ -1,9 +1,8 @@
-import { Checkbox, Stack, Text } from "@alphacore/ui-kit";
+import { Checkbox, Stack, Text, type TreeNode } from "@alphacore/ui-kit";
 
 import styles from "./RelationsBlock.module.scss";
-import type { AppTreeNode } from "../types";
 
-export const RelationsBlock = ({ node }: { node: AppTreeNode }) => (
+export const RelationsBlock = ({ node }: { node: TreeNode }) => (
   <>
     <Text variant="Font3">Связи</Text>
     {/* TODO: Добавить компонент таблицы и вынести его в ui-kit */}

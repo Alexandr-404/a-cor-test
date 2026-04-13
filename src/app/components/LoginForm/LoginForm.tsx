@@ -76,7 +76,7 @@ export const LoginForm = ({ onSuccess }: LoginFormProps) => {
               label="Адрес электронной почты"
               className={style.customInput}
               value={email}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              onChange={(e) => {
                 setEmail(e.target.value);
                 field.onChange(e);
               }}
@@ -101,7 +101,7 @@ export const LoginForm = ({ onSuccess }: LoginFormProps) => {
               className={style.customInput}
               type="password"
               value={password}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              onChange={(e) => {
                 setPassword(e.target.value);
                 field.onChange(e);
               }}

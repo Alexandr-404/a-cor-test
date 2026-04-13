@@ -1,9 +1,8 @@
-import { Stack, Text } from "@alphacore/ui-kit";
+import { Stack, Text, type TreeNode } from "@alphacore/ui-kit";
 
 import styles from "./PropertiesBlock.module.scss";
-import type { AppTreeNode } from "../types";
 
-export const PropertiesBlock = ({ node }: { node: AppTreeNode }) => (
+export const PropertiesBlock = ({ node }: { node: TreeNode }) => (
   <>
     <Text variant="Font3">Свойства</Text>
     {/* TODO: Добавить компонент таблицы и вынести его в ui-kit */}

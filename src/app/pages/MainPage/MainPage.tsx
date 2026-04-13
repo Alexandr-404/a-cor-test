@@ -26,12 +26,6 @@ export const MainPage = () => {
 
   const [selectedNode, setSelectedNode] = useState<TreeNode | null>(null);
 
-  //   const handleSelectNode = (node: TreeNode, checked?: boolean) => {
-  //     setSelectedNodeIds((prev) =>
-  //       checked ? [...prev, node.id] : prev.filter((id) => id !== node.id),
-  //     );
-  //   };
-
   const handleFilterChange = useCallback(
     (key: keyof FilterState, value: boolean) => {
       setFilters((prev) => ({ ...prev, [key]: value }));
